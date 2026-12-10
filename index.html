@@ -194,7 +194,7 @@ footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px;bac
   </div>
 </div>
 
-<footer>© כל הזכויות שמורות לגלעד שקד </footer>
+<footer>© כל הזכויות שמורות לגלעד שקד</footer>
 
 <script>
 // כל התוכן נלקח מדף החזרה "מי אמר למי" ומהמצגת "עליית דוד למלוכה" (שמואל ב' א'–ו')
@@ -370,6 +370,51 @@ const OPEN = [
   {q:"מה טענה מיכל כלפי דוד ומה ענה לה?",m:"טענה שביזה את כבוד המלך לעיני האמהות. דוד ענה: 'לפני ה' אשר בחר בי מאביך ומכל ביתו'.",k:["כבוד","אמהות","בחר","מאביך"]}
 ];
 
+
+// ===== שיוך לפרקים – כדי שבחירת פרק תסנן את כל המשחקים =====
+[ 'א','א','א','ב','ב','ב','ב','ג','ג','ג','ג','ד','ד','ד','ה','ה','ה','ה','ו','ו','ו','ב','א','ב' ].forEach((c, i) => TF[i].ch = c);
+TF.push(
+  {ch:'א',s:"כשהגיע הנער העמלקי, דוד ישב בצקלג.",a:true,ex:"דוד שב מהכות את העמלק וישב בצקלג."},
+  {ch:'א',s:"הנער סיפר שמצא את שאול בהר הגלבוע נשען על חניתו.",a:true,ex:"פרק א', פסוק ו."},
+  {ch:'א',s:"בקינה דוד מברך את הרי הגלבוע בטל ומטר.",a:false,ex:"להפך – 'הרי בגלבוע אל טל ואל מטר עליכם': קללה."},
+  {ch:'ג',s:"יואב רצח את אבנר בשער חברון.",a:true,ex:"יואב קרא לאבנר בסתר לשער חברון ורצח אותו."},
+  {ch:'ג',s:"אבנר נשבע להעביר את הממלכה לדוד מדן ועד באר שבע.",a:true,ex:"זו הייתה העריקה של אבנר לדוד."},
+  {ch:'ד',s:"איש בושת נרצח בשעה ששכב משכב הצהריים.",a:true,ex:"רכב ובענה חדרו לביתו בשנת הצהריים."},
+  {ch:'ד',s:"מפיבשת נפל מידי האומנת כשהיה בן 5.",a:true,ex:"כשנסה בבהלה עם הגעת השמועה על הגלבוע."},
+  {ch:'ד',s:"דוד תלה את רוצחי איש בושת בבריכת חברון.",a:true,ex:"הוא הוציא אותם להורג ותלה אותם לראווה."},
+  {ch:'ה',s:"דוד כבש את מצודת ציון.",a:true,ex:"היא עיר דוד."},
+  {ch:'ה',s:"חירם מלך צור סייע לדוד בבניית ארמון.",a:true,ex:"פרק ה'."},
+  {ch:'ו',s:"הארון הובל מבית אבינדב על עגלה חדשה.",a:true,ex:"פרק ו'."},
+  {ch:'ו',s:"דוד ריקד לפני ה' בכל עוז.",a:true,ex:"ריקוד דוד לפני ה' בכל עוז."},
+  {ch:'ו',s:"עוזא נשא את הארון על כתפיו עד עיר דוד.",a:false,ex:"עוזא שלח ידו אל הארון ומת במקום."}
+);
+
+// ציר זמן לכל פרק בנפרד (לפי סדר הפסוקים)
+const TIMELINE_CH = {
+  'א':["הנער העמלקי מגיע לצקלג, בגדיו קרועים ואדמה על ראשו","הנער מספר ששאול ביקש ממנו להמיתו","דוד ואנשיו קורעים בגדים, בוכים וצמים עד הערב","דוד מוציא את הנער העמלקי להורג","דוד מקונן: 'איך נפלו גיבורים'"],
+  'ב':["דוד שואל בה' ועולה לחברון","דוד נמשח למלך על בית יהודה","דוד שולח ברכה לאנשי יביש גלעד","אבנר ממליך את איש בושת","'יקומו נא הנערים' – 12 מול 12 בגבעון","אבנר הורג את עשהאל","יואב תוקע בשופר והקרב נגמר"],
+  'ג':["'ודוד הולך וחזק ובית שאול הולכים ודלים'","איש בושת מאשים את אבנר בעניין רצפה בת איה","אבנר: 'הראש כלב אנכי?'","ברית אבנר ודוד – והשבת מיכל","יואב מוחה בפני דוד על ששילח את אבנר","יואב רוצח את אבנר בשער חברון","דוד מקונן על אבנר וצם"],
+  'ד':["איש בושת שומע על מות אבנר – 'וירפו ידיו'","סיפור מפיבשת שנפל מידי האומנת","רכב ובענה רוצחים את איש בושת בשנת הצהריים","הרוצחים מביאים את הראש לדוד בחברון","דוד מוציא את הרוצחים להורג"],
+  'ה':["שבטי ישראל: 'הננו עצמך ובשרך'","דוד נמשח למלך על כל ישראל","כיבוש מצודת ציון","חירם מלך צור בונה לדוד ארמון","ניצחון על הפלשתים בבעל פרצים","המלחמה השנייה – קול צעדה בראשי הבכאים"],
+  'ו':["הארון יוצא על עגלה חדשה מבית אבינדב","עוזא שולח ידו אל הארון ומת","דוד ירא – הארון מוטה לבית עובד אדום הגתי","העלאת הארון לעיר דוד – זבחים כל שישה צעדים","דוד מפזז ומכרכר לפני ה'","מיכל רואה מהחלון ובוזה לו בליבה","ויכוח מיכל ודוד"]
+};
+
+// מיון בית דוד / בית שאול – באילו פרקים מופיע כל פריט
+const SORT_CH = {"יואב בן צרויה":['ב','ג'],"אבישי":['ב','ג'],"עשהאל":['ב','ג'],"עיר בירה: חברון":['ב','ג','ד'],"שבט יהודה בלבד":['ב'],"7.5 שנות שלטון בחברון":['ב'],"אמנון ואבשלום":['ג'],"איש בושת":['ב','ג','ד'],"אבנר בן נר":['ב','ג'],"עיר בירה: מחנים":['ב'],"שאר שבטי ישראל":['ב'],"רצפה בת איה":['ג'],"מפיבשת":['ד'],"יהונתן":['א','ד'],"הגלעד ואפרים":['ב']};
+SORT.forEach(x => x.chs = SORT_CH[x.t] || []);
+SORT.push({t:"שאול המלך",a:"saul",chs:['א']}, {t:"רכב ובענה – שרי הגדודים",a:"saul",chs:['ד']});
+
+// מילון דמויות לפי פרקים
+[['ב','ג'],['ב','ג'],['א','ב','ג','ד','ה','ו'],['ד'],['ב','ג','ד'],['ב'],['ד'],['ג','ו']].forEach((c, i) => CHARS[i].chs = c);
+CHARS.push({n:"הנער העמלקי",d:"הגיע לצקלג ובישר על מות שאול. טען שהמית את שאול, הביא נזר ואצעדה וציפה לפרס – ודוד הוציא אותו להורג.",chs:['א']},
+           {n:"עוזא",d:"שלח ידו אל ארון האלוהים כשהבקר שמטו, ומת שם עם הארון.",chs:['ו']},
+           {n:"חירם מלך צור",d:"סייע לדוד בבניית ארמונו בירושלים.",chs:['ה']});
+
+// שאלות פתוחות לפי פרקים
+[['א'],['א'],['א'],['ב'],['ב'],['ג'],['ג'],['ג'],['א','ד'],['ד'],['ה'],['ו'],['ו']].forEach((c, i) => OPEN[i].chs = c);
+OPEN.push({q:"כיצד הגיב איש בושת לשמועה על מות אבנר, ומה משמעות התגובה?",m:"'וירפו ידיו וכל ישראל נבהלו' – איש בושת איבד את עמוד התווך של שלטונו.",k:["ירפו","ידיו","נבהלו","אבנר"],chs:['ד']},
+          {q:"מה אמרו היבוסים לדוד, ומה עשה דוד?",m:"'לא תבוא הנה כי אם הסירך העורים והפסחים' – ודוד כבש את מצודת ציון, היא עיר דוד.",k:["עורים","פסחים","ציון"],chs:['ה']},
+          {q:"מה היה קורה בבריכת גבעון אחרי מות עשהאל, ואיך נגמר הקרב?",m:"אבנר אמר ליואב 'הלנצח תאכל חרב', ויואב תקע בשופר – והקרב נגמר.",k:["לנצח","חרב","שופר"],chs:['ב']});
 </script>
 <script>
 // ===== עזרים =====
@@ -378,7 +423,8 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CHAPTERS = ['א','ב','ג','ד','ה','ו'];
 let chFilter = 'all';
-const byCh = arr => chFilter === 'all' ? arr : arr.filter(x => x.ch === chFilter);
+const inCh = x => chFilter === 'all' || (x.chs ? x.chs.includes(chFilter) : x.ch === chFilter);
+const byCh = arr => arr.filter(inCh);
 const short = (s, n = 9) => { const w = s.split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + '…' : s; };
 
 const CROWN = `<svg class="crown" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e29a"/><stop offset="1" stop-color="#c8902c"/></linearGradient></defs><path d="M10 30 L32 52 L60 12 L88 52 L110 30 L100 74 L20 74 Z" fill="url(#g)" stroke="#8a5d12" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="72" width="84" height="12" rx="4" fill="url(#g)" stroke="#8a5d12" stroke-width="3"/><circle cx="10" cy="28" r="6" fill="#f9e29a"/><circle cx="60" cy="10" r="7" fill="#f9e29a"/><circle cx="110" cy="28" r="6" fill="#f9e29a"/><circle cx="60" cy="56" r="6" fill="#d33b4b"/><circle cx="38" cy="62" r="4" fill="#3d63dd"/><circle cx="82" cy="62" r="4" fill="#3d63dd"/></svg>`;
@@ -441,15 +487,15 @@ function home() {
   window.scrollTo(0, 0);
   app.innerHTML = `<header class="hero">${CROWN}
     <h1>עלייתו של דוד למלוכה</h1>
-    <p>משחקי חזרה למבחן בתנ"ך · שמואל ב', פרקים א'–ו'</p>
+    <p>משחקי חזרה למבחן בנביא · שמואל ב', פרקים א'–ו'</p>
     <div class="chips">${['מי אמר למי','על מי נאמר','דמויות','אירועים'].map(c => `<span class="chip">${c}</span>`).join('')}</div>
   </header>
   <div class="panel" style="margin-top:22px;padding:18px 20px">
     <div style="font-weight:800;color:var(--gold2);margin-bottom:10px">📖 על איזה פרק תרצו לתרגל?</div>
     ${filterBar(home).replace('class="filter"','class="filter" style="margin:0"')}
   </div>
-  <div class="grid">${GAMES.map(g => `<button class="game-card" style="--accent:${g.c}" onclick="start('${g.id}')">
-    ${g.n ? '<span class="tag">חדש</span>' : ''}<div class="ic">${g.ic}</div><h3>${g.t}</h3><p>${g.d}</p></button>`).join('')}</div>`;
+  <div class="grid">${GAMES.map(g => `<button class="game-card" style="--accent:${g.c}${g.id === 'sort' && byCh(SORT).length < 4 ? ';opacity:.4' : ''}" onclick="start('${g.id}')">
+    ${g.n ? '<span class="tag">חדש</span>' : ''}<div class="ic">${g.ic}</div><h3>${g.t}</h3><p>${g.id === 'sort' && byCh(SORT).length < 4 ? `אין מספיק חומר בפרק ${chFilter}' למשחק הזה` : g.d}</p></button>`).join('')}</div>`;
 }
 function start(id) { window.scrollTo(0, 0); ({memory, mcq, open:openExam, tf, timeline, sort, speed, flash, fill, reader})[id](); }
 
@@ -487,7 +533,8 @@ function memory() {
 
 // ===== שאלות "מי אמר" אמריקאיות מתוך הציטוטים =====
 function quoteMCQ(q) {
-  const others = shuffle([...new Set(QUOTES.filter(x => x.a !== q.a).map(x => x.a))]).slice(0, 3);
+  const all = [...new Set(QUOTES.filter(x => x.a !== q.a).map(x => x.a))], same = [...new Set(QUOTES.filter(x => x.ch === q.ch && x.a !== q.a).map(x => x.a))];
+  const others = (chFilter === 'all' ? shuffle(all) : [...shuffle(same), ...shuffle(all.filter(a => !same.includes(a)))]).slice(0, 3);
   const o = shuffle([q.a, ...others]);
   return {src:q, ch:q.ch, quote:q.q, kind:q.kind, ref:`פרק ${q.ch}', פסוק ${q.v}`, q:`${q.kind}?`, o, a:o.indexOf(q.a), ex:q.ex};
 }
@@ -524,7 +571,7 @@ function openExam() {
     quote:q.q, kind:q.kind, ref:`פרק ${q.ch}', פסוק ${q.v}`, q:`${q.kind}? הסבירו באיזה הקשר.`,
     m:`<b>${esc(q.a)}</b> – ${esc(q.ex)}` + verseBox(q), k:q.a.replace(/[()–\-]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !['על','בסיפור','לפי','גרסת','בקינה','כשפחד','מהארון'].includes(w)).slice(0, 4)
   }));
-  const qs = shuffle([...fromQuotes, ...shuffle(OPEN).slice(0, chFilter === 'all' ? 5 : 3).map(o => ({...o, m:esc(o.m)}))]);
+  const qs = shuffle([...fromQuotes, ...shuffle(byCh(OPEN)).slice(0, chFilter === 'all' ? 5 : 3).map(o => ({...o, m:esc(o.m)}))]);
   let i = 0, score = 0; const wrongs = [];
   function show() {
     if (i >= qs.length) return results('✍️ מבחן רגיל', score, qs.length, wrongs, openExam);
@@ -556,7 +603,7 @@ function openExam() {
 
 // ===== 4. נכון / לא נכון =====
 function tf() {
-  const qs = shuffle(TF).slice(0, 12); let i = 0, score = 0; const wrongs = [];
+  const qs = shuffle(byCh(TF)).slice(0, 12); let i = 0, score = 0; const wrongs = [];
   function show() {
     if (i >= qs.length) return results('⚖️ נכון או לא נכון', score, qs.length, wrongs, tf);
     const q = qs[i];
@@ -579,12 +626,12 @@ function tf() {
 
 // ===== 5. ציר זמן =====
 function timeline() {
-  const n = 6, startIdx = Math.floor(Math.random() * (TIMELINE.length - n + 1));
-  const right = TIMELINE.slice(startIdx, startIdx + n); let cur = shuffle(right);
+  const src = chFilter === 'all' ? TIMELINE : TIMELINE_CH[chFilter], n = Math.min(6, src.length), startIdx = chFilter === 'all' ? Math.floor(Math.random() * (src.length - n + 1)) : 0;
+  const right = src.slice(startIdx, startIdx + n); let cur = shuffle(right);
   while (cur.join() === right.join()) cur = shuffle(right);
   let checked = false;
   function draw() {
-    app.innerHTML = topbar('📜 ציר הזמן', `<span class="stat">אירועים <b>${startIdx + 1}–${startIdx + n}</b> מתוך ${TIMELINE.length}</span>`)
+    app.innerHTML = topbar('📜 ציר הזמן', (chFilter === 'all' ? `<span class="stat">אירועים <b>${startIdx + 1}–${startIdx + n}</b> מתוך ${TIMELINE.length}</span>` : ''))
       + `<p style="color:var(--muted);margin-bottom:14px">סדרו בעזרת החצים: האירוע הראשון למעלה ↑</p>
       <div class="panel"><div class="tl">${cur.map((t, k) => `<div class="tli ${checked ? (t === right[k] ? 'right' : 'wrong') : ''}">
         <span class="n">${k + 1}</span><span class="t">${esc(t)}</span>
@@ -606,7 +653,8 @@ function timeline() {
 
 // ===== 6. מיון בית דוד / בית שאול =====
 function sort() {
-  const qs = shuffle(SORT).slice(0, 12); let i = 0, score = 0; const wrongs = [];
+  if (byCh(SORT).length < 4) { app.innerHTML = topbar('🏰 בית דוד או בית שאול?', '', false) + `<div class="panel result"><div style="font-size:54px">🏰</div><p>בפרק ${chFilter}' אין מספיק פריטים למשחק הזה.<br>הוא מתאים לפרקים ב', ג' ו-ד', או ל"כל הפרקים".</p><div class="row"><button class="btn" onclick="home()">🏠 לתפריט</button></div></div>`; return; }
+  const qs = shuffle(byCh(SORT)).slice(0, 12); let i = 0, score = 0; const wrongs = [];
   function show() {
     if (i >= qs.length) return results('🏰 בית דוד או בית שאול?', score, qs.length, wrongs, sort);
     const q = qs[i];
@@ -660,7 +708,7 @@ function flash() {
   function build() {
     cards = deck === 'quotes'
       ? shuffle(byCh(QUOTES)).map(q => ({f:`"${q.q}"<div class="qmeta" style="width:100%"><span>${q.kind}?</span><span>פרק ${q.ch}', ${q.v}</span></div>`, b:`<b style="color:var(--gold2);font-size:24px">${esc(q.a)}</b><br><span style="font-size:17px">${esc(q.ex)}</span><div style="font-size:15px;margin-top:12px;opacity:.85" class="serif">📖 ${esc(fullVerse(q))}</div>`}))
-      : shuffle(CHARS).map(c => ({f:`<b style="font-size:34px">${esc(c.n)}</b><div style="font-size:15px;margin-top:8px;font-family:Heebo">מי זה? מה תפקידו?</div>`, b:esc(c.d)}));
+      : shuffle(byCh(CHARS)).map(c => ({f:`<b style="font-size:34px">${esc(c.n)}</b><div style="font-size:15px;margin-top:8px;font-family:Heebo">מי זה? מה תפקידו?</div>`, b:esc(c.d)}));
     i = 0; draw();
   }
   function draw() {
